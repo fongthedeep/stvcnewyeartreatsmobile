@@ -1,8 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
-import { PRODUCTS } from '@/app/data/products';
-import OrderSummaryCard from '@/app/components/OrderSummaryCard';
+import { PRODUCTS } from './data/products';
+import OrderSummaryCard from './components/OrderSummaryCard';
 
 type Step = 'order' | 'summary' | 'confirm';
 
@@ -15,7 +15,6 @@ export default function HomePage() {
   const [errorMsg, setErrorMsg] = useState('');
   const [orderCode, setOrderCode] = useState('');
 
-  // จัดการการเพิ่ม/ลด/กรอกจำนวน พร้อม Validation กันค่าติดลบ
   const handleQuantityChange = (id: string, value: number) => {
     setErrorMsg('');
     if (Number.isNaN(value)) {
@@ -32,13 +31,12 @@ export default function HomePage() {
     }));
   };
 
-  // คำนวณยอดเงินแบบเรียลไทม์ด้วย Conditional Logic
   const subtotal = PRODUCTS.reduce(
     (sum, item) => sum + item.price * (quantities[item.id] || 0),
     0
   );
   const totalItems = Object.values(quantities).reduce((sum, q) => sum + q, 0);
-  const discount = subtotal >= 500 ? Math.round(subtotal * 0.1) : 0; // ยอดรวม >= 500 บาท ลด 10%
+  const discount = subtotal >= 500 ? Math.round(subtotal * 0.1) : 0;
   const shippingFee = totalItems > 0 && deliveryMethod === 'delivery' ? 50 : 0;
   const total = subtotal - discount + shippingFee;
   const deposit = Math.ceil(total * 0.5);
@@ -77,9 +75,7 @@ export default function HomePage() {
 
   return (
     <main className="min-h-screen bg-amber-50/60 flex justify-center overflow-x-hidden">
-      {/* Frame มือถือ กว้างสูงสุด 390px ไม่มีแนวนอนล้น */}
       <div className="w-full max-w-[390px] min-h-screen bg-amber-50 shadow-xl flex flex-col relative">
-        {/* Header */}
         <header className="bg-rose-900 text-amber-50 px-4 py-4 rounded-b-2xl shadow-md">
           <div className="flex items-center justify-between">
             <div>
@@ -97,7 +93,6 @@ export default function HomePage() {
           )}
         </header>
 
-        {/* Content */}
         <div className="flex-1 p-4 pb-28 space-y-4">
           {errorMsg && (
             <div className="bg-red-100 border border-red-300 text-red-700 text-xs font-medium px-3 py-2.5 rounded-xl">
@@ -105,7 +100,6 @@ export default function HomePage() {
             </div>
           )}
 
-          {/* หน้า 1: Order Form */}
           {step === 'order' && (
             <>
               <div className="space-y-3">
@@ -133,7 +127,6 @@ export default function HomePage() {
                         </div>
                       </div>
 
-                      {/* ปุ่ม - / input / + */}
                       <div className="flex items-center gap-1 shrink-0">
                         <button
                           type="button"
@@ -167,7 +160,6 @@ export default function HomePage() {
                 })}
               </div>
 
-              {/* วิธีรับสินค้า */}
               <div className="bg-white rounded-2xl p-4 shadow-sm border border-amber-100 space-y-2.5">
                 <h2 className="text-sm font-bold text-gray-800">เลือกวิธีรับสินค้า</h2>
                 <div className="grid grid-cols-2 gap-2">
@@ -200,7 +192,6 @@ export default function HomePage() {
             </>
           )}
 
-          {/* หน้า 2: Summary & Payment */}
           {step === 'summary' && (
             <form id="order-form" onSubmit={handleConfirmOrder} className="space-y-4">
               <OrderSummaryCard
@@ -243,7 +234,6 @@ export default function HomePage() {
             </form>
           )}
 
-          {/* หน้า 3: Confirmation */}
           {step === 'confirm' && (
             <div className="bg-white rounded-2xl p-6 shadow-sm border border-emerald-200 text-center space-y-4 mt-4">
               <div className="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center text-3xl mx-auto">
@@ -287,7 +277,6 @@ export default function HomePage() {
           )}
         </div>
 
-        {/* Sticky Bottom Action Bar */}
         {step === 'order' && (
           <div className="fixed bottom-0 w-full max-w-[390px] bg-white border-t border-gray-200 px-4 py-3 shadow-lg flex items-center justify-between gap-3">
             <div>
